@@ -1,48 +1,58 @@
 # Changelog
 
-## 0.1.16 — Experimental pre-release
+## 0.1.17
+
+- On Windows, the Broker's start-up directory permission checks run in one PowerShell session instead of one process per check. The checks are unchanged, and the first tool call after a cold start is several seconds faster.
+- Through MCP, `act` now returns a delta follow-up observation by default: the targets added, updated, and removed since the observation you acted on. Pass `observeAfter: {view: "compact"}` for the previous behavior; when a delta is not possible, the full compact view is returned with `observationDelta.fallback`.
+- The `task` tool description and server instructions now explain how to write a goal the runner can execute (one action per clause, quote only the values to type or select, and a completion condition that becomes true only after the last clause), how to size a run, when to pass `engines: ["deterministic", "decision"]`, and what to do after `blocked`, `budget_exceeded`, and `outcome_unknown`.
+- Task results returned through MCP no longer repeat the full observation reference on every evidence item; references are folded against `lastObservation`. No evidence item, status, or verification field is dropped.
+- `act` and `check` accept an observation reference with `observationId` plus any subset of its other fields. A field that differs from the resolved observation is rejected before any input.
+- Rejections for common input mistakes name the field to use.
+- When a task's steps are chosen by the Decision provider, it may pick a different operation than the goal asks for, such as clicking a submit button repeatedly. For goals written as explicit clauses, pass `engines: ["deterministic", "decision"]` so named steps run without a model choice. In measured runs without a promoted calibration, a task clicked the same button up to 15 times, so do not hand Decision-chosen steps a flow where a repeated click has side effects, such as a payment, a send, or a form submission.
+
+## 0.1.16
 
 - For private input through the extension relay, open the QFlex toolbar icon to confirm the site and requested fields. Preparing the request creates no tab or window.
 - Update the Broker and native host before loading the new extension. The toolbar uses version 2 of the private-input relay capability.
 
-## 0.1.15 — Experimental pre-release
+## 0.1.15
 
 - Screenshots can label observed targets with their identifiers, making it easier to match a visible control to an action.
 - Browser observations can include selected console levels and network response information. Local browser tabs also support viewport settings.
 - MCP tool descriptions share repeated schema definitions when doing so reduces their size.
 
-## 0.1.14 — Experimental pre-release
+## 0.1.14
 
 - Installing or updating on macOS no longer fails with `smoke_failed` under the default temporary directory: the staged-version smoke test now keeps its Broker socket path within the macOS limit.
 - On macOS, installs of 0.1.10 through 0.1.13 still use their own updater, which cannot stage this release. Install 0.1.14 once with the steps in the installation guide; later releases then update automatically.
 
-## 0.1.13 — Experimental pre-release
+## 0.1.13
 
 - The installation guide explains how the MCP server, Broker, native host, and CLI processes work together, when the Broker starts and exits, and how to restart it after changing configuration.
 - The installation guide shows how to create a `qflex` command launcher on Windows, macOS, and Linux, lists the CLI commands for operating an install, and describes manual update activation and its `blocked` reasons.
 - The installer's final next step now points to the public installation guide.
 
-## 0.1.12 — Experimental pre-release
+## 0.1.12
 
 - QFlex can bind to an authorized Hermes Desktop browser tab and keep the tab binding through human handoff.
 - Targeted actions highlight their target by default in regular browser sessions. Embedded Desktop tabs keep action highlighting disabled, and a disabled setting still turns off the highlight in other sessions.
 - The QFlex control cursor stays trackable after page navigation and returns when a new document is ready.
 
-## 0.1.11 — Experimental pre-release
+## 0.1.11
 
 - Tasks now wait at least 250 ms instead of 500 ms after a click or typed text when the page goes quiet at once. A combobox, or a transition or animation that the input started and that is still running, keeps the 500 ms wait.
 - When a page keeps loading after an input, a task that declares completion conditions can wait up to two more steps instead of having to act after a single wait.
 - Observations are faster on very large pages: resolving element selectors no longer scans the whole document once per element.
 - The bundled Public Suffix List data is newer. A credential scope domain can no longer be one of the newly listed public suffixes, such as `run.app`; a stored scope that names one is rejected and needs a registrable domain under it.
 
-## 0.1.10 — Experimental pre-release
+## 0.1.10
 
 - Public release archives now include a managed installer. Run `node qflex-install.mjs` from the extracted runtime to set up the stable `current` path. Install once from the archive if you use an older installation without that layout.
 - Managed installations check for newer releases by default, verify the download against the release checksum, and activate a staged version on a later MCP server start when the installation is idle. Use `qflex update status`, `apply`, or `rollback` to inspect, activate, or restore a version. If an existing native-host launcher points directly to a version, run the host's `register` command once from `current` so future starts can activate updates.
 - After a switch changes the extension build, QFlex records the automatic reload attempt before contacting the Broker. A confirmed no-effect result allows a later attempt, and a verified reload clears the pending mark. If the result is uncertain, `qflex doctor` points to manual inspection.
 - Extension relay cleanup now handles failed tab creation, setup cancellation, and tabs that stop answering during workspace finish. Tabs kept at finish return to Chrome without consuming Broker capacity. If focus or relay ownership is lost after input may have been sent, QFlex reports the uncertainty so the caller can check the page before acting again.
 
-## 0.1.9 — Experimental pre-release
+## 0.1.9
 
 - On Windows, offscreen window mode now runs Chrome on its own desktop, so in an interactive desktop session no Chrome window, popup, link-opened tab, or page dialog appears on screen or takes focus. A person cannot see or reach that browser, so `workspace` kind `handoff` and local `private_input` are refused there with an explicit reason, and `workspace` kind `finish` closes kept tabs instead of holding them for review. When that desktop cannot be used (for example when the Broker runs outside the interactive window station), QFlex logs `chrome.hidden_desktop` with outcome `fallback` and a reason and opens off-screen windows as in 0.1.8. The lock screen, Remote Desktop sessions, and the UAC secure desktop were not tested, and endpoint protection can flag the PowerShell helper that starts Chrome.
 - `qflex broker stop` asks the running Broker to shut itself down and reports what happened. The Broker stops only when nothing is live (no request in flight, extension reload, session opening or closing, owned page, unfinished task, uncertain action, workspace, held or review tab, relay lease, or tracked download) and otherwise names the live categories and changes nothing. This gives Windows a graceful stop for a Broker that the MCP server started. Downloads that Chrome's own default handling started in a Broker-launched Chrome are not counted.
@@ -52,13 +62,13 @@
 - `tab` kind `list` stays responsive while one tab hangs: each tab gets 3 seconds, and an entry read from Chrome's target list instead of the page is marked `stateFromTarget`. A failed `tab` kind `open` says whether a tab was left open (`tabOpened`, `tabCloseUnconfirmed`).
 - The window-mode documentation records what was measured in Wayland sessions: Chrome on the Wayland platform cannot place its own windows, so offscreen mode does not move them off screen there; use `headless`, or run the Broker under `xvfb-run` with `WAYLAND_DISPLAY` unset.
 
-## 0.1.8 — Experimental pre-release
+## 0.1.8
 
 - On Linux, a start that follows a Broker which died without confirming shutdown now clears the leftover Chrome ownership marker in the managed profile when it can prove that the previous Broker and Chrome are gone, instead of failing with `profile_busy` until the marker is removed by hand. A Chrome that is still running is never closed or adopted, and any unreadable or ambiguous evidence keeps the refusal. The proof assumes one PID namespace per profile and, for a recreated container, an unchanged host name; macOS still reports this recovery as unsupported.
 - The Linux scan for Chrome processes that use a profile reads `/proc` directly, so profile paths with non-ASCII characters are matched.
 - The offscreen window documentation records what was measured under nine Linux window manager setups: without a window manager and under fluxbox the window is fully off screen, openbox and xfwm4 keep a small corner on screen, and icewm, i3, metacity, mutter, and kwin keep windows or popups on screen; pages stay visible, painting, and accepting input in every case. It no longer says that macOS places an offscreen window off screen: on a macOS 15 runner the window was placed on screen and maximized.
 
-## 0.1.7 — Experimental pre-release
+## 0.1.7
 
 - Offscreen window mode no longer takes keyboard focus on Windows when QFlex opens a window or a tab: each page QFlex opens gets its own inactive window, and a window opened by a page is moved off screen. Popups, link-opened tabs, and dialogs that a page opens can still take the foreground, and under a Linux window manager a small corner of an offscreen window can stay on screen.
 - Keyboard input sent right after a page opens is no longer dropped on pages whose first content arrives late or whose response is still streaming, which the 0.1.6 notes listed as a remaining case. Keys sent after the page has presented no longer wait two animation frames each.
@@ -68,7 +78,7 @@
 - On Windows, a managed Chrome close that timed out is evaluated again on the next use, so the profile becomes usable once Chrome has exited without restarting the Broker.
 - `check` accepts image evidence copied from a screenshot result as the tool description instructs.
 
-## 0.1.6 — Experimental pre-release
+## 0.1.6
 
 - License change: starting with this release, QFlex is distributed under the QFlex End User License Agreement in `LICENSE` instead of the MIT License. Personal use, internal business use, and AI agent integration for those purposes remain free of charge; redistribution, resale, and offering QFlex functionality to third parties as a service require separate written permission. Copies previously supplied under MIT remain governed by MIT, and third-party components keep their own licenses.
 - Screenshots requested without a prior observation now take two page observations instead of three, and the tool guidance names an unscoped `fast-dom` observation as the cheapest basis for a screenshot.
@@ -77,7 +87,7 @@
 - Server instructions now tell agents to prefer an available CLI, API, or dedicated MCP for a task and to use QFlex for browser-specific work.
 - Releases are now built, smoke-checked, and published from verified commits by an automated workflow, with a release manifest alongside the archives and `SHA256SUMS`.
 
-## 0.1.5 — Experimental pre-release
+## 0.1.5
 
 - Initial public preview distribution of the experimental QFlex runtime as ZIP and tar.gz archives with SHA256SUMS.
 - Archives contain compiled JavaScript and runtime assets; original TypeScript source, source maps, and Git history are not included.
