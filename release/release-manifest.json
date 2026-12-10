@@ -1,21 +1,21 @@
 {
   "assets": {
-    "SHA256SUMS": "e01f7d9eae8f36b4956a8aee353dcace3b49f1641c8d114a6aedea5ba8d98b3f",
-    "qflex-0.1.17-runtime.tar.gz": "2a43734f22ec4e489a3795ce238648e88b6b9349c5606c82971d71ee794fde95",
-    "qflex-0.1.17-runtime.zip": "20d71d7e681e8dc0e96d4582e96db9a6749cfbb9c6a93d469f9ecc577188e0ff"
+    "SHA256SUMS": "39852f917b128d67e01a10bd507c7ca7d10a8382195803d3a92e23f4911a0ce9",
+    "qflex-0.1.19-runtime.tar.gz": "02310ad49769977af23f0fb7594aefa8eb2eb03360a935278d244daab5391365",
+    "qflex-0.1.19-runtime.zip": "93f8fa448a07c8ce317e2333e548ae37ac39c8dc6161695df1f00d1533bf36c4"
   },
   "files": {
-    ".github/ISSUE_TEMPLATE/bug_report.yml": "5d60d8961b1929d3f61a673648efab049fb176e743311cbee6bb0b3d1ebc8e1e",
+    ".github/ISSUE_TEMPLATE/bug_report.yml": "4a99aa3e4a6e915befda68f000f1908d2747a0f02d3f930c7a4bd528f9d22d0b",
     ".github/ISSUE_TEMPLATE/config.yml": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
     ".github/ISSUE_TEMPLATE/feature_request.yml": "c1991887bc25235c4ae7a02148c51adc8fd43827a83ed424fe906565f54feb36",
-    "CHANGELOG.md": "dd4a2c3209b5b286e569c3ba1e8acd155b908fd39133715baa506ca1b85f8153",
+    "CHANGELOG.md": "2e6473672c860be7a82e2900e493a2ec6b34cac935921d7cea3b95436d7ec1be",
     "CONTRIBUTING.md": "9da7ac40242c316bf44b763139f3b547657348109bdba1f17e2a5b844bd0a202",
     "LICENSE": "706541113563ec08952bea3521c9161a7751f77ad6c53ac1ca8e3252f92f04b9",
-    "README.md": "7e2ea6049302fc4f00d7610482bf4a1d57b10cfa456d0fdf4a94c8e88966b9d4",
-    "docs/installation.md": "d9abbbcc16a97ee37db98672aaf3687ef44867392c41ef00db4e7398732126f6"
+    "README.md": "7471f1d1e7055aec39452e659ec6b9313bd640cbebbbd7f08d9330e7d7e67e14",
+    "docs/installation.md": "1ef3d3fe932544fec2f8a73787269a2d40949c3f1d128ed7aa7a97e67f6316cf"
   },
-  "fingerprint": "ad7ab174779a6a363b1064ddb3efa2221f0cd604a491931cb24e2f1a9f816295",
-  "notesSha256": "5e5080170c1d1b61bfe9c6b16be7f8493ffe35a7294e0e26ff650e05d4f8b434",
+  "fingerprint": "9ffb99779f09539c508ac34ecc2ff5bc55ac9e3ec89f29311ab1e1af7ef18a16",
+  "notesSha256": "8f0d78cd8cc38702e710e437584c811c24c914c3828a635b99137c5e1f708b11",
   "schemaVersion": 1,
-  "version": "0.1.17"
+  "version": "0.1.19"
 }

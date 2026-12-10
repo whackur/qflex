@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.19
+
+- Removed an obsolete Decision provider from runtime configuration, settings presets, and calibration. If your configuration uses a retired provider, back up the file, remove that provider and its calibrations, and update routes to use supported providers.
+- If no Decision provider remains, remove the `decision` section and remove the `decision` engine from `navigation.engines`. Use `["deterministic"]` if the engine list would otherwise be empty. Run `qflex doctor` with the edited configuration and the Broker stopped to confirm it loads.
+
+## 0.1.18
+
+- When an autostarted Broker refuses a busy profile, the MCP tool error now names the Broker's refusal reason as `(reason: <reason>)` and carries `details.cause` `profile_busy` and `details.reason`. For `foreign_singleton`, it explains that Chrome's `SingletonLock` names another host, such as a replaced container.
+- The local start guide describes why a container replacement can leave a persistent profile busy, the host-side checks that prove the previous container and its Chrome gone, and the supported recovery that keeps profile data and logins. The Broker still never removes a foreign lock from inside a container.
+
 ## 0.1.17
 
 - On Windows, the Broker's start-up directory permission checks run in one PowerShell session instead of one process per check. The checks are unchanged, and the first tool call after a cold start is several seconds faster.
