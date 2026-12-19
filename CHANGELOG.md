@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.1.23
+
+- Connect an existing local QFlex installation to Hermes Agent with the portable plugin and browsing skill in `hermes/`. Manual sign-in requires access to the visible browser on the host. The plugin does not provide remote screen control.
+
+## 0.1.22
+
+- A paused workspace now tells its holder that display control is unknown. Bot Screen Handback releases the display, not the workspace pause. Confirm return before resuming the same workspace, then observe afresh.
+
+## 0.1.21
+
+- The Chrome extension no longer puts QFlex tabs in a "QFlex" tab group by default: Chrome keeps a closed group as a saved group in the bookmarks bar, and no extension API can remove it. To group tabs again, set `tabGrouping: true` on the `extension-relay` browser backend in the Broker runtime configuration. Tabs in popup or app windows are never grouped. Update the extension, native host, and Broker together.
+- When QFlex lets go of a tab that stays open, such as a tab kept on `workspace finish` or retained at session end, it removes the control cursor arrow from the page. The arrow stays during a handoff.
+
+## 0.1.20
+
+- Screenshots accept `capture.scale` (0.1–1) and report `imageSha256`; pass it back as `ifChangedFrom` to get `unchanged` instead of a repeated image.
+- `observe` can return per-site experience hints for a stated goal, and `extract` returns link URLs bound to the page's own links instead of model-written URLs.
+- Frame targets: `SCROLL_INTO_VIEW` reveals targets inside frames and shadow roots, scoped observation can be rooted in a frame target, and `DRAG` works between same-origin frames of one page as an HTML5 drag. Other cross-frame drags are refused before input with a specific cause.
+
 ## 0.1.19
 
 - Removed an obsolete Decision provider from runtime configuration, settings presets, and calibration. If your configuration uses a retired provider, back up the file, remove that provider and its calibrations, and update routes to use supported providers.

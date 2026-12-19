@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "qflex": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/start.mjs"],
+      "cwd": "${PLUGIN_DATA}",
+      "env": { "QFLEX_AUTO_UPDATE": "off", "QFLEX_MCP_TOOLS": "core" }
+    }
+  }
+}

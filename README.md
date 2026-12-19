@@ -4,9 +4,11 @@ QFlex is an experimental browser for AI agents, exposed through a local stdio Mo
 
 QFlex runs browser actions within the calling agent's requested scope. Its current workflows support human handoff for sign-in or supported site-access challenges, followed by a fresh page observation before work continues.
 
+**Using Hermes Agent?** [Connect QFlex to Hermes](hermes/README.md) to browse locally, take over for sign-in, and let the agent continue from the updated page.
+
 ## Status
 
-QFlex 0.1.19 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
+QFlex 0.1.23 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
 
 ## Download and install
 
@@ -27,7 +29,7 @@ Use the [bug report form](https://github.com/whackur/qflex/issues/new?template=b
 
 ## Repository contents
 
-This repository hosts public documentation, issue tracking, and release assets. QFlex runtime source code is maintained separately.
+This repository hosts the Hermes plugin and skill, public documentation, issue tracking, and release assets. QFlex runtime source code is maintained separately.
 
 ## License
 

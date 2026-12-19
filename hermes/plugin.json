@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qflex",
+  "version": "0.1.23",
+  "description": "Browse locally with QFlex, hand sign-in to a person, then resume from a fresh observation.",
+  "author": { "name": "whackur" },
+  "repository": "https://github.com/whackur/qflex",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": { "qflex": { "trust": "untrusted" } }
+    }
+  }
+}
