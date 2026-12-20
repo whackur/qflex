@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.24
+
+- Use `tab ensure` to reuse an eligible page with the same full URL in the current session and workspace. Explicit `open` still creates a new tab.
+- On extension relay, read the requested current tab or a unique exact URL match without a new button. This one-time text observation does not grant control or close the user’s tab.
+
 ## 0.1.23
 
 - Connect an existing local QFlex installation to Hermes Agent with the portable plugin and browsing skill in `hermes/`. Manual sign-in requires access to the visible browser on the host. The plugin does not provide remote screen control.
