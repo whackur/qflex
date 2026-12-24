@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.25
+
+- Save a multiline text such as a PEM key once, from the extension popup's new Stored secrets section or the private-input window. An agent can have it typed into the one approved text area on the approved page without reading it. Replace and delete items in the popup; deleting one ends its use.
+- While such a page may show the value, the whole browser profile is held: no session can read or control it until that tab and every page it opened are closed. You submit the page yourself. A page script that ran earlier on the same site can still weaken this protection; set `pageScripts.enabled` to `false` in the runtime configuration to rule that out.
+- On Windows the private-input store key is now protected for your account with the Data Protection API. After the first use, an earlier QFlex version refuses the store instead of reading it.
+- Uploads refuse files inside browser profiles and the private-input store.
+- Presenter: the control cursor and step transitions are smoother, and the emphasis menu is centered.
+
 ## 0.1.24
 
 - Use `tab ensure` to reuse an eligible page with the same full URL in the current session and workspace. Explicit `open` still creates a new tab.

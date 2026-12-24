@@ -7,7 +7,7 @@ This integration is for a single user with visible Chrome on the same machine. I
 ## Install from a release
 
 1. On the **Hermes host**, follow the [QFlex installation guide](../docs/installation.md) for the managed runtime. Use Node.js 26.7.0 on the Hermes process PATH and install Chrome. Use the local Chrome backend (the default on a fresh install). Review existing QFlex configuration before starting: an extension relay can access your signed-in Chrome profile. Skip manual MCP registration: this plugin supplies it. Do not enable both this plugin and a manually configured `qflex` server.
-2. Download the public repository source for tag `v0.1.24` (separate from the runtime archive). Review `hermes/`, then copy that directory as `plugins/qflex` under the active Hermes profile home. Do not overwrite an existing installation. The resulting path must be `plugins/qflex/plugin.json`.
+2. Download the public repository source for tag `v0.1.25` (separate from the runtime archive). Review `hermes/`, then copy that directory as `plugins/qflex` under the active Hermes profile home. Do not overwrite an existing installation. The resulting path must be `plugins/qflex/plugin.json`.
 3. From the profile home, run `hermes plugins validate plugins/qflex`, then `hermes plugins enable qflex`. Restart the Hermes client or gateway serving that profile. Use a Hermes build supporting portable plugins and untrusted MCP servers.
 
 ## Try it
