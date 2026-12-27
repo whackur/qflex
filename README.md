@@ -8,11 +8,11 @@ QFlex runs browser actions within the calling agent's requested scope. Its curre
 
 ## Status
 
-QFlex 0.1.25 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
+QFlex 0.1.30 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
 
 ## Download and install
 
-Download the runtime archives and checksum file from [GitHub Releases](https://github.com/whackur/qflex/releases). Releases provide a ZIP archive, a tar.gz archive, and SHA256SUMS. The archives contain compiled JavaScript, runtime assets, and the production dependencies. Installation requires Node.js 26.7.0; `node qflex-install.mjs` in the extracted directory installs QFlex into `~/.qflex`, and a managed install then updates itself unless automatic updates are turned off.
+Download the runtime archives and checksum file from [GitHub Releases](https://github.com/whackur/qflex/releases). Releases provide a ZIP archive, a tar.gz archive, and SHA256SUMS. The archives contain compiled JavaScript, runtime assets, and the production dependencies. Installation requires Node.js 26.7.0; `node qflex-install.mjs --register claude` in the extracted directory installs QFlex into `~/.qflex`, connects the Chrome profile you choose, and registers it with Claude Code (`codex` also works), and a managed install then updates itself unless automatic updates are turned off.
 
 Follow the [installation guide](docs/installation.md) for setup steps.
 
@@ -26,6 +26,10 @@ Follow the [installation guide](docs/installation.md) for setup steps.
 ## Community feedback
 
 Use the [bug report form](https://github.com/whackur/qflex/issues/new?template=bug_report.yml) to report a reproducible problem or the [feature request form](https://github.com/whackur/qflex/issues/new?template=feature_request.yml) to propose a change. See [Contributing](CONTRIBUTING.md) for the issue workflow.
+
+## Privacy
+
+The [privacy policy](PRIVACY_POLICY.md) explains what QFlex handles, where it goes, and how long it is kept.
 
 ## Repository contents
 

@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.1.30
+
+- An `act` step can name its target by its visible name (`find`) instead of an observed ID, and waits up to 5 seconds for exactly one match. One act can now finish work whose later targets, such as a suggestion or a menu item, are not on the page yet. When no target or several fit, nothing is sent.
+- `act` scrolls to an offscreen target by itself, and stops when scrolling put another item in its place.
+- An `act` may leave out the observation, and also the page when a step names an observed target.
+- Action results are shorter and state a met condition in words.
+- A target inside a frame can no longer receive a second click in one act through another description.
+- When several buttons share a name, QFlex now checks that the row around the chosen one still shows the same item right before it clicks or types. A list that reused the row for another item gets no input.
+
+## 0.1.29
+
+- Maintenance release: the test suite is smaller and contributor rules for tests are documented. Browser behavior is unchanged from 0.1.28.
+
+## 0.1.28
+
+- Targets that share a role and name now carry the text of their row, card, or section, so an agent can tell one "Approve" button from the next.
+- `observe` takes `find`, which lists only the targets whose name or nearby text contains the given text, including offscreen ones.
+- `act` finishes sooner: steps on an idle page skip the new-tab wait, the control cursor travels for less time, and input in a tab behind another no longer waits for frames that Chrome does not draw.
+- `text_contains` conditions also find visible text in same-origin frames.
+- Compact, text, and delta observations name themselves by `observationId` alone. Calls that send the whole reference still work, and the full view is unchanged.
+- Tool definitions, target IDs, and results are shorter, and the first browser call on Windows starts slightly sooner.
+- Your agent can work in a Chrome tab you already have open: `tab` `ensure` takes `claim` for the current tab, an exact URL, or the only open tab of a site. QFlex never closes, moves, or raises that tab, and it stops when you cancel debugging. Update the extension and restart QFlex to use it.
+- On-page explanations have an X button, and Escape works while the bubble has focus. A closed explanation stays closed after you move to another page or reload.
+- Dragging a tab, or moving QFlex tabs to another window, no longer ends the browser session. A tab that cannot open while you drag now fails with an error the agent can retry.
+
+## 0.1.27
+
+- QFlex can get faster at work it has already done. When an `act` call states its `goal` and QFlex confirms the completion condition, it keeps the verified steps, and a later call can run them again with new values in one `act`. It stops before sending input when the site, page, or target differs, and it never treats an earlier success as proof of this one.
+- Learned steps are stored on this computer, within 1 MB per site and 20 MB per browser profile, and the oldest unused ones go first. Typed values and page text are not stored, and steps on pages with password or card fields are not learned. See and delete them with `qflex learning list` and `qflex learning clear`.
+- `tab` kinds `open` and `ensure` can return the first observation in the same call, and the first browser call starts sooner.
+- Unseen (headless and offscreen) Chrome windows on Windows no longer freeze on their first frames.
+- Every page request now ends within its own limit when a page stops answering, and other tabs stay usable.
+- The first navigation in a Chrome that QFlex just started no longer fails while Chrome's network service is still starting.
+- The default control cursor is the solid arrow. Set `controlCursor.style` to `prism` for the earlier one.
+- The extension popup shows its version.
+- Rolling back removes the settings an older version cannot read, so that it can start.
+
+## 0.1.26
+
+- A `task` no longer submits the same click again just because it could not confirm completion. Without repeat wording in the goal, the deterministic engine clicks once per goal clause, checks the page again, and then reports what it already sent. To repeat, state a count ("3 times") or an until condition. Repeats that a configured Decision provider chooses are not limited to one.
+- On the extension relay, screenshots and clicks in background tabs no longer stall when Chrome stops drawing the tab.
+- `check` and `act` network conditions now work on the extension relay. A missing event gives an inconclusive result, never a pass.
+- The extension popup shows only the logo and connection state at rest. Messages, the setup code, page guidance, and stored secrets appear only when they apply.
+- New lightning Q logo and extension icons.
+- The control cursor has six shapes, five colors, three sizes, and three effect levels in the runtime configuration. The default look is unchanged.
+- Tool definitions sent to the model are about half their earlier size.
+- A newer extension keeps working with an older installed QFlex and says when an update is needed.
+- Tabs that QFlex opened and nobody touched are closed more reliably when work ends.
+- Setup is shorter, and the doctor command it prints works in PowerShell.
+
 ## 0.1.25
 
 - Save a multiline text such as a PEM key once, from the extension popup's new Stored secrets section or the private-input window. An agent can have it typed into the one approved text area on the approved page without reading it. Replace and delete items in the popup; deleting one ends its use.

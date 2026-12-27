@@ -1,0 +1,53 @@
+# Privacy Policy for QFlex
+
+Effective date: December 24, 2026
+
+QFlex is a Chrome extension and a companion app that run on your computer. They let an AI agent you choose work in browser tabs. This policy covers both.
+
+## What QFlex handles
+
+- **Pages the agent works on.** Page addresses, titles, text, structure, screenshots, form fields, downloads, and the status of network requests in tabs QFlex operates, and in a tab of yours when you ask the agent to use it. This can include personal information shown on those pages.
+- **Private input.** Passwords, PINs, and other text you type into the QFlex window or popup.
+- **Extension data.** A random identifier for your Chrome profile, connection state, and a short list of QFlex tabs to clean up after a lost connection.
+
+QFlex does not read your full browsing history or the passwords saved in Chrome.
+
+## How it is used
+
+QFlex uses this data only to carry out the browser work you ask your agent to do, to check the result, and to keep the connection working.
+
+## Where it goes
+
+- **The QFlex app on your computer.** The extension sends data only to this app. It does not contact a server of its own.
+- **The AI app you connected.** The QFlex app gives it page data. That app may send the data to its AI provider under that provider's own terms, so choose an app and provider you trust.
+- **An optional model provider.** QFlex calls no model of its own unless you set up a provider. If you do, QFlex sends that provider the page data and task text the feature needs. You can choose the provider directly or the hakhub.net gateway, which the developer of QFlex operates. The gateway receives those requests and passes them to the model provider. It keeps usage records for your account, such as the model, token counts, cost, and time.
+- **Websites.** Text you ask the agent to enter, and private input you submit, is entered into the page you are using.
+- **GitHub.** An installed QFlex app checks GitHub for new releases, at most once a day by default, and downloads them. GitHub receives your IP address as with any download. You can turn this off.
+
+Apart from requests you send through the hakhub.net gateway, the developer of QFlex does not receive this data. QFlex contains no advertising or analytics. We do not sell this data, use it for advertising, or use it to decide creditworthiness.
+
+## Private input
+
+QFlex does not return the passwords and PINs you enter in its private input window to the AI agent. Fields marked "shared with the AI agent" are shared with it. A website can still display what was entered. If you choose to save an item, it is stored encrypted on your computer until you delete it.
+
+## How long it is kept
+
+Action records and logs stay on your computer and are deleted after 30 days by default; recent or protected files can stay longer. QFlex also keeps, on your computer, the results of its own page decisions and what worked on each site, so later tasks can use it. These are deleted 90 days after they were recorded or last used. You can delete the QFlex data folder after stopping QFlex.
+
+What worked on a site includes the site's address, the kind of each step, and, for steps your agent asked QFlex to learn, the names of the buttons and fields used and a short phrase that showed the task was finished. It does not include the text you or the agent entered or other page content. Names and phrases are stored encrypted; on Windows the key is tied to your Windows account, and on other systems it is in the same file, which only your account can read. QFlex skips names that contain entered text or look like personal information and pages that show a password or card field, but it cannot recognize all personal information, so a label that shows someone's name can be stored. By default this takes at most about 1 MB for each site and 20 MB for each browser profile, and what was used least recently goes first.
+
+To see which sites are stored in either and how much space they use, run `qflex learning list`. To delete both, run `qflex learning clear --all`, or `--site` with one address. To stop, set `learning.experience` (what worked on each site) and `learning.ledger` (decision results) to `off` in the QFlex runtime configuration, and clear what is already stored. Action records are separate and can also contain button and field names until they are deleted.
+
+Removing the extension deletes the data Chrome stores for it. Data already sent to your AI app, a model provider, or a website follows their own retention rules.
+
+## Limited use
+
+QFlex's use of information received from Chrome APIs follows the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
+
+## Changes
+
+We will update this page when these practices change.
+
+## Contact
+
+If you have any questions about this Privacy Policy, please [open an issue](https://github.com/whackur/qflex/issues) on the GitHub repository. Issues are public, so do not include personal information or passwords.
