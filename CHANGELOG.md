@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.33
+
+- Repeated tasks run in one step. QFlex tells your agent, when it connects, about up to five pages whose steps succeeded at least twice in the last 30 days, and the agent can open the page and run the steps, submit included, in a single call. There is nothing to set up. Pages whose names suggest paying, ordering, sending, publishing or deleting are left out; that check is a word list and is not complete.
+- Your AI app and its model provider receive the addresses of those pages and the names of their buttons and fields, even in conversations that do not use them. The text you entered is not included. `learning.excludeOrigins` leaves a site out, and `learning.experience` set to `record` or `off` stops it. See the privacy policy.
+- QFlex learns more kinds of repeated work: choosing from a list or suggestions, acting on one of several rows, cards or sections, and forms in a frame of the same site. It also learns without the agent asking for it. A name that matches no item or several stops the run before that input.
+- Learned steps are no longer refused on a page that contains a frame.
+- The toolbar icon now uses the same two colors as the QFlex logo in the extension popup.
+- Filling in forms is faster, and the MCP server exits at once instead of five seconds after its client disconnects.
+- To update from 0.1.25 or earlier, install 0.1.31 from its release archive first. Those versions do not copy the icon files, and Chrome then refuses to load the extension. Rolling back to them is refused.
+
 ## 0.1.32
 
 - Your agent can point to a spot on a page and explain it step by step without extra setup: the `presenter` tool is now part of the `core` tool set that the installer registers. Restart your MCP client after the update to see it.
