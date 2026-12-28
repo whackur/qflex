@@ -8,7 +8,7 @@ QFlex runs browser actions within the calling agent's requested scope. Its curre
 
 ## Status
 
-QFlex 0.1.31 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
+QFlex 0.1.32 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
 
 ## Download and install
 
@@ -22,6 +22,7 @@ Follow the [installation guide](docs/installation.md) for setup steps. To have C
 
 - Navigate tabs owned by a QFlex session and inspect their pages as structured targets, text, or screenshots.
 - Perform registered browser actions against observed pages and check observable conditions with deterministic checks.
+- Point to a spot on the page and explain it step by step.
 - Hand a session to a person for sign-in or a supported site-access challenge, then continue from a fresh observation.
 - Preserve uncertain action outcomes for inspection instead of replaying them automatically.
 

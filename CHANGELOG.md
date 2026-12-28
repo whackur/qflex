@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.32
+
+- Your agent can point to a spot on a page and explain it step by step without extra setup: the `presenter` tool is now part of the `core` tool set that the installer registers. Restart your MCP client after the update to see it.
+- Chrome's extensions page shows the QFlex logo for a direct install.
+- A click on a screenshot position is no longer sent to a page that scrolled just before it, and QFlex on macOS no longer fails when another process is starting or exiting.
+- To update from 0.1.25 or earlier, install 0.1.31 from its release archive first. Those versions do not copy the icon files, and Chrome then refuses to load the extension. Rolling back to them is refused.
+
 ## 0.1.31
 
 - The installation guide has steps for an AI agent that installs QFlex, and the Chrome extension has its own section. Setup is finished only when the extension is connected; running without it is meant for automated QA.
