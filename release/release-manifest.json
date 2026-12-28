@@ -1,27 +1,27 @@
 {
   "assets": {
-    "SHA256SUMS": "1c36e3daab9929f7b7a29afa2c6f3e774f32e21e0391d443ff228d3453d1494a",
-    "qflex-0.1.30-runtime.tar.gz": "cf7068d4eb48bf768a0f88c9d41a52c712bee5474c8ad68999f407fe818f1430",
-    "qflex-0.1.30-runtime.zip": "d58fad5053befd150519ef7e3a9bc3b462489c66bc978f46cf73410c50d924ef"
+    "SHA256SUMS": "95a515dad075025e68fc75d99818dfb9f0dbda984b9025799f3d017e622e3848",
+    "qflex-0.1.31-runtime.tar.gz": "d599d6a5c5ac5512a55664482d34ed9988585c2537d8450ef03166cc4cb8a43b",
+    "qflex-0.1.31-runtime.zip": "e3f255e2c71522cf4f3595fcbf812ba31de5e2487d49ad578a404e70df40b15a"
   },
   "files": {
-    ".github/ISSUE_TEMPLATE/bug_report.yml": "24b60bb8f9cb2c273fa949e109e9d51efe04a5eb66f70e732338eca00a171951",
+    ".github/ISSUE_TEMPLATE/bug_report.yml": "e1627dad2f5a09785393b0809725ea6ce32eb2134fb62abb48f103109aff4352",
     ".github/ISSUE_TEMPLATE/config.yml": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
     ".github/ISSUE_TEMPLATE/feature_request.yml": "c1991887bc25235c4ae7a02148c51adc8fd43827a83ed424fe906565f54feb36",
-    "CHANGELOG.md": "abcc040029bca3b8e5d418734d9cca21d549d3e63bf1040bd70af835bf77dc26",
+    "CHANGELOG.md": "bb90efe8e230d81474e84e161d21a9f40f3622cb0d8405d915469cceb5ec9a32",
     "CONTRIBUTING.md": "9da7ac40242c316bf44b763139f3b547657348109bdba1f17e2a5b844bd0a202",
     "LICENSE": "706541113563ec08952bea3521c9161a7751f77ad6c53ac1ca8e3252f92f04b9",
     "PRIVACY_POLICY.md": "0817fd9ae9e0f212404b241656fee82e2d0b4c2bcc0b7e979f7299cbd5032ae2",
-    "README.md": "700f0cd80d4ea334d527e814ff7c68986998c7dae43adbe2b2894bb3a311e79e",
-    "docs/installation.md": "fcfc5cf72858a3f5c487b9c5906a6350189b773a85b02838fa8514b2de08c3a1",
-    "hermes/README.md": "0e63a8426352edd7b2495cea450afc04977bc57e06b31d7613b5f65645c6da7e",
+    "README.md": "569ba3860888104fa668dd1c17fadfaee7d49359adedbff6c6ba7eb2aad29fea",
+    "docs/installation.md": "d6d9e68aa071aa10c37af69d53533bc903d13767cecb3c1b6995246d4a3cc453",
+    "hermes/README.md": "eed3603402f433b9b9010aa11e8854e89761d300d4f68a60eaa8dc69f7c4acd6",
     "hermes/mcp.json": "fd6bb53bbc9cb145a069b1c5caac233161ce17b2c8c2a22a96e4626b439c8550",
-    "hermes/plugin.json": "4c48a4b14e746ee535ea700df999c0e5d0a2fe2fa4595fd56f5399295fd5c65e",
+    "hermes/plugin.json": "c0abc81030ad9bcd8c0762a1f53278fa64262e42c7814a1a270133e92660bbc6",
     "hermes/skills/qflex/SKILL.md": "2f18dcb6d1c7f6a26ea63c11a6bdd09004bdc08243f4a2b40f07f21b5511da5e",
     "hermes/start.mjs": "b63ef9cddd30f209bb09bf9a9ece2aedfb45d0f4a9506129b0a44d32e34f0caf"
   },
-  "fingerprint": "78726eb6ffd671af307831306314ebb7be7d5dbfe2216bd70c0679d9cd4bb056",
-  "notesSha256": "da4222e05c9a2c040187399d46cd4333a8815e129abdfd328488bfab85c15c4d",
+  "fingerprint": "25db51f697aa056d2468d3df2901c97dc6ca317a7b808651d507b1a1a57b0ded",
+  "notesSha256": "2ff0b460a7b07d574a0ebec3b916d714e729141f3b8317572f605c9c5427ca6f",
   "schemaVersion": 1,
-  "version": "0.1.30"
+  "version": "0.1.31"
 }

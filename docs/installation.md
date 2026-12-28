@@ -1,20 +1,44 @@
 # Install the QFlex runtime
 
-This guide covers the QFlex 0.1.30 runtime. Each archive holds compiled JavaScript, package manifests, the unpacked Chrome extension, and the production dependencies QFlex runs with; it does not include TypeScript source for QFlex, source maps, build scripts, tests, or fixture servers.
+This guide covers the QFlex 0.1.31 runtime. Each archive holds compiled JavaScript, package manifests, the unpacked Chrome extension, and the production dependencies QFlex runs with; it does not include TypeScript source for QFlex, source maps, build scripts, tests, or fixture servers.
 
 ## Requirements
 
-Use Node.js 26.7.0. pnpm is no longer needed to install a release. The runtime requires an existing Chrome installation; the extension declares Chrome 125 as its minimum version.
+Use Node.js 26.7.0; check with `node --version`. pnpm is no longer needed to install a release. The runtime requires an existing Chrome installation that has been opened at least once; the extension declares Chrome 125 as its minimum version. On Linux and macOS the installer also needs the `ps` command, which minimal Linux images may lack (Debian and Ubuntu: package `procps`).
+
+The setup has two parts: the runtime, which one command installs, and the **QFlex Chrome extension**, which a person must load in Chrome. Both are required for normal use. Running without the extension is meant for [automated QA](#without-the-extension-automated-qa-only).
+
+## Install with an AI agent
+
+You can give your agent this request:
+
+> Install QFlex by following https://github.com/whackur/qflex/blob/main/docs/installation.md. Guide me through loading the Chrome extension, and do not call the setup finished until you have opened a page in my Chrome.
+
+Instructions for the agent:
+
+1. Check the [requirements](#requirements), then [download, verify](#download-and-verify), and extract the archive as described below.
+2. Run the installer with `--register <client> --dry-run`, show the user the planned changes, and after they agree run it with `--register <client> --yes`. Without a terminal and without `--yes` it changes nothing and exits with code 1. If your shell has a terminal, the installer also asks for the setup code; press Enter for now.
+3. **Ask the user to load the Chrome extension, and wait.** The installer exits with code 0 at this point, but the setup is not finished. Chrome does not let an agent do this step through QFlex. Give the user the exact extension directory the installer printed and the steps in [Load the Chrome extension](#load-the-chrome-extension), and ask for the setup code.
+4. Finish the setup with that code:
+
+   ```bash
+   node "$HOME/.qflex/current/packages/cli/dist/bin.js" update install --from "$HOME/.qflex/current" --register <client> --yes --profile-instance-id <setup code>
+   ```
+
+   The same command works in bash, zsh, and PowerShell. Continue only when it prints `Native host: paired and registered.` and exits with code 0. If it says that the client CLI is not on `PATH` or needs a shell, run the registration command it shows.
+5. If QFlex has already opened a page, run `node "$HOME/.qflex/current/packages/cli/dist/bin.js" broker stop` so that it picks up the new settings. Ask the user to restart the MCP client, then open `https://example.com` with the QFlex `tab` tool. The setup is finished when the page opens in the user's Chrome and the QFlex popup shows **Connected**.
+
+Do not offer to continue without the extension. If the user cannot load it now, report the setup as unfinished and say that it resumes at step 3.
 
 ## Download and verify
 
-Download one archive and `SHA256SUMS` from the [v0.1.30 release](https://github.com/whackur/qflex/releases/tag/v0.1.30). The direct assets are [ZIP](https://github.com/whackur/qflex/releases/download/v0.1.30/qflex-0.1.30-runtime.zip), [tar.gz](https://github.com/whackur/qflex/releases/download/v0.1.30/qflex-0.1.30-runtime.tar.gz), and [SHA256SUMS](https://github.com/whackur/qflex/releases/download/v0.1.30/SHA256SUMS). Keep the files in the same directory while checking the checksum.
+Download one archive and `SHA256SUMS` from the [v0.1.31 release](https://github.com/whackur/qflex/releases/tag/v0.1.31). The direct assets are [ZIP](https://github.com/whackur/qflex/releases/download/v0.1.31/qflex-0.1.31-runtime.zip), [tar.gz](https://github.com/whackur/qflex/releases/download/v0.1.31/qflex-0.1.31-runtime.tar.gz), and [SHA256SUMS](https://github.com/whackur/qflex/releases/download/v0.1.31/SHA256SUMS). Keep the files in the same directory while checking the checksum.
 
 On Windows PowerShell, verify the ZIP by comparing its digest with the matching `SHA256SUMS` line:
 
 ```powershell
-$actual = (Get-FileHash .\qflex-0.1.30-runtime.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-$expectedLine = Get-Content .\SHA256SUMS | Where-Object { $_ -match '  qflex-0.1.30-runtime\.zip$' }
+$actual = (Get-FileHash .\qflex-0.1.31-runtime.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+$expectedLine = Get-Content .\SHA256SUMS | Where-Object { $_ -match '  qflex-0.1.31-runtime\.zip$' }
 $expected = ($expectedLine -split '\s+')[0]
 if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 ```
@@ -22,48 +46,61 @@ if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 On macOS, run:
 
 ```bash
-actual=$(shasum -a 256 ./qflex-0.1.30-runtime.tar.gz | awk '{print $1}')
-expected=$(awk '$2 == "qflex-0.1.30-runtime.tar.gz" { print $1 }' SHA256SUMS)
+actual=$(shasum -a 256 ./qflex-0.1.31-runtime.tar.gz | awk '{print $1}')
+expected=$(awk '$2 == "qflex-0.1.31-runtime.tar.gz" { print $1 }' SHA256SUMS)
 test "$actual" = "$expected"
 ```
 
 On Linux, run:
 
 ```bash
-actual=$(sha256sum ./qflex-0.1.30-runtime.tar.gz | awk '{print $1}')
-expected=$(awk '$2 == "qflex-0.1.30-runtime.tar.gz" { print $1 }' SHA256SUMS)
+actual=$(sha256sum ./qflex-0.1.31-runtime.tar.gz | awk '{print $1}')
+expected=$(awk '$2 == "qflex-0.1.31-runtime.tar.gz" { print $1 }' SHA256SUMS)
 test "$actual" = "$expected"
 ```
 
 ## Extract and install
 
-The archive contains a `qflex-0.1.30-runtime` directory with regular files and directories only. The directory links that Node.js needs to find dependencies are listed in `qflex-links.json`, and the installer creates them. Extract into a new, empty directory, then run the installer from that directory with Node.js. This one command installs the runtime, pairs the native host, selects the extension relay, and registers the MCP client; use `--register codex` for Codex or `--register claude,codex` for both.
+The archive contains a `qflex-0.1.31-runtime` directory with regular files and directories only. The directory links that Node.js needs to find dependencies are listed in `qflex-links.json`, and the installer creates them. Extract into a new, empty directory, then run the installer from that directory with Node.js. This one command installs the runtime, pairs the native host, selects the extension relay, and registers the MCP client; use `--register codex` for Codex or `--register claude,codex` for both.
 
 Windows PowerShell:
 
 ```powershell
-$extractBase = Join-Path $env:TEMP 'qflex-0.1.30'
+$extractBase = Join-Path $env:TEMP ('qflex-0.1.31-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $extractBase | Out-Null
-Expand-Archive .\qflex-0.1.30-runtime.zip -DestinationPath $extractBase
-node (Join-Path $extractBase 'qflex-0.1.30-runtime\qflex-install.mjs') --register claude
+Expand-Archive .\qflex-0.1.31-runtime.zip -DestinationPath $extractBase
+node (Join-Path $extractBase 'qflex-0.1.31-runtime\qflex-install.mjs') --register claude
 ```
 
 macOS or Linux with bash or zsh:
 
 ```bash
-extract_base="$(mktemp -d "${TMPDIR:-/tmp}/qflex-0.1.30.XXXXXX")"
-tar -xzf ./qflex-0.1.30-runtime.tar.gz -C "$extract_base"
-node "$extract_base/qflex-0.1.30-runtime/qflex-install.mjs" --register claude
+extract_base="$(mktemp -d "${TMPDIR:-/tmp}/qflex-0.1.31.XXXXXX")"
+tar -xzf ./qflex-0.1.31-runtime.tar.gz -C "$extract_base"
+node "$extract_base/qflex-0.1.31-runtime/qflex-install.mjs" --register claude
 ```
 
 The installer works in this order:
 
 1. It lists every change it will make and asks before making any. Lines marked `[keep]` change nothing.
-2. It installs the runtime into `~/.qflex/app/0.1.30`, makes it active through the `~/.qflex/current` link, and puts the extension into `~/.qflex/extension-relay/extension`, which every later update keeps in step.
-3. It asks for the setup code of the Chrome profile QFlex should use. In that profile, open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select the directory the installer names; then open the QFlex popup, copy the setup code it shows, and paste it into the installer. The popup shows the code only until this profile is connected. Press Enter to skip this step; QFlex then uses its own Chrome window (see [Local Chrome fallback](#local-chrome-fallback)).
+2. It installs the runtime into `~/.qflex/app/0.1.31`, makes it active through the `~/.qflex/current` link, and puts the extension into `~/.qflex/extension-relay/extension`, which every later update keeps in step.
+3. It asks for the setup code of the Chrome profile QFlex should use. [Load the Chrome extension](#load-the-chrome-extension) in that profile, then paste the code from its popup into the installer. If you press Enter instead, the setup stays unfinished until you load the extension and run the installer again.
 4. It pairs and registers the native host, selects the extension relay in `~/.qflex/runtime.json` and `~/.qflex/config.yaml`, and registers the MCP client with the client's own `mcp add` command. The new entry sets `QFLEX_MCP_TOOLS=core`, which lists the tools for ordinary browsing; change it to `all` for every tool. Existing entries keep the tools they have.
 
 Then restart your MCP client and ask it to open a page with QFlex.
+
+### Load the Chrome extension
+
+Do this in the Chrome profile QFlex should use:
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and select the directory the installer names, normally `.qflex/extension-relay/extension` in your home directory. If the folder dialog hides `.qflex`, enter the full path: paste it into the folder field on Windows, or press Command+Shift+G on macOS or Ctrl+L on most Linux desktops.
+3. Open the QFlex popup from the Chrome toolbar (under the puzzle icon if it is not pinned). It shows **Not set up** and a setup code.
+4. Copy the setup code into the installer, or give it to the agent that is installing QFlex. The popup shows the code only until this profile is connected.
+
+Keep that directory in place: Chrome loads the extension from it and updates keep it in step.
+
+If you skipped this step, load the extension now and run the installer again with `--profile-instance-id <setup code>`; it keeps what is already set up.
 
 You can run the command again at any time: it does only what is still missing. It never replaces an existing `qflex` client entry, a `browser` section, or a native host paired with another profile; it says what it left alone and shows the setting to use. For a client other than Claude Code and Codex, name it anyway, for example `--register cursor`, to get a configuration example to copy.
 
@@ -134,7 +171,7 @@ Check the launcher with `qflex update status`, which reads local state only and 
 | `qflex update check` | Ask GitHub for the newest public release. |
 | `qflex update run` | Check and stage a verified newer version according to the update mode, at most once a day, without switching `current`. |
 | `qflex update apply` | Activate a staged version now, with every MCP client closed. |
-| `qflex update rollback` | Return to the version the last update replaced. Settings that version cannot read (the control cursor's shape, color, size, and effects before 0.1.26, and the size limits for learned steps before 0.1.27) are removed from the runtime configuration first, so that it can start; other settings stay. If the file cannot be edited, nothing is switched. |
+| `qflex update rollback` | Return to the version the last update replaced. Settings that version cannot read (the control cursor's shape, color, size, and effects before 0.1.26, and the size limits for learned steps before 0.1.27) are removed from the runtime configuration first, so that it can start; other settings stay. If the file cannot be edited, nothing is switched. An extension that is already connected keeps working. To run the setup again on 0.1.30 or earlier, first run `node ~/.qflex/app/0.1.31/packages/extension-host/dist/bin.js unregister`, because those versions do not recognize the newer Chrome registration. |
 | `qflex learning list` | Show the steps learned and the page-decision results stored for each site, with used space and the limit for learned steps. |
 | `qflex learning clear --all` | Delete all learned steps and page-decision results. `--site <origin>` deletes both for one site; `--ref <ref>` deletes one learned procedure. |
 
@@ -167,7 +204,7 @@ Automatic activation needs no action beyond restarting your MCP clients. To acti
 
 Start your MCP clients again afterwards; their MCP servers then run the activated version.
 
-A native host registered from an earlier version runs that version directly. Because an older native host can reject a newer Broker and extension, updates are not activated while it is registered (`launcher_names_version`). Run `node ~/.qflex/current/packages/extension-host/dist/bin.js register` once; it rewrites only the launcher so it follows `~/.qflex/current`, and leaves the host configuration and secret as they are.
+A native host registered from an earlier version runs that version directly. Because an older native host can reject a newer Broker and extension, updates are not activated while it is registered (`launcher_names_version`). Run `node ~/.qflex/current/packages/extension-host/dist/bin.js register` once; it rewrites the launcher so it follows `~/.qflex/current`, brings the Chrome registration up to date, and leaves the host configuration and secret as they are.
 
 ### Recover an interrupted Windows activation
 
@@ -243,14 +280,16 @@ An MCP client entry needs only `QFLEX_BROKER_ENTRY`; the Broker finds the runtim
 
 Tool discovery only starts the MCP server. The first valid browser call opens a QFlex-owned session and waits for the extension relay; listing tools alone does not verify the relay connection. The extension popup status is also not a connection check.
 
-## Local Chrome fallback
+## Without the extension: automated QA only
 
-To use the local backend, set the runtime configuration to `{"schemaVersion":1,"browser":{"backend":"local"}}` and register the same MCP and Broker entries. The local backend launches Chrome with a QFlex-managed profile; it does not use the profile selected for the extension relay. Core browser operations do not require the extension on this backend. Keep `browser.backend` omitted only when using the backwards-compatible local default.
+The local backend is for automated QA and isolated testing, not for everyday browsing: it launches Chrome with a QFlex-managed profile that has none of your sign-ins. For everything else, [load the Chrome extension](#load-the-chrome-extension).
+
+To use the local backend, set the runtime configuration to `{"schemaVersion":1,"browser":{"backend":"local"}}` and register the same MCP and Broker entries. It does not use the profile selected for the extension relay. Core browser operations do not require the extension on this backend. Keep `browser.backend` omitted only when using the backwards-compatible local default.
 
 ## Verify the setup
 
 Run `qflex doctor` to inspect the resolved configuration and Broker status. Its `install.versions` line compares the versions of the running Broker, native host, and MCP servers, and a waiting extension reload, with the installed version, and says in one sentence what to do when they differ.
 
-The doctor does not start Chrome or call models. To verify browser access, use your MCP client to make a browser call after the extension and native host are installed, or after choosing the local backend. Tool listing by itself does not verify browser access.
+The doctor does not start Chrome or call models. To verify browser access, use your MCP client to make a browser call after the extension and native host are installed, or, for automated QA, after choosing the local backend. Tool listing by itself does not verify browser access.
 
 QFlex makes no internal model calls without an explicit runtime model configuration. Optional internal model providers belong in the Broker's runtime configuration and `~/.qflex/credentials.yaml`, never in the MCP client configuration. A connected agent can call the QFlex `settings` tool with kind `get` and follow its `setup.nextSteps`, which name each required setting and whether the running Broker must be restarted, without reading credential values.

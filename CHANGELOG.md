@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.31
+
+- The installation guide has steps for an AI agent that installs QFlex, and the Chrome extension has its own section. Setup is finished only when the extension is connected; running without it is meant for automated QA.
+- The installer says that setup is not finished while the extension is not connected.
+- The guide names the `ps` command that Linux and macOS need, and its Windows commands can be run again without an error.
+- QFlex is ready for a Chrome Web Store version of the extension, which has an ID of its own. The extension you load from the QFlex folder keeps working without pairing again.
+
 ## 0.1.30
 
 - An `act` step can name its target by its visible name (`find`) instead of an observed ID, and waits up to 5 seconds for exactly one match. One act can now finish work whose later targets, such as a suggestion or a menu item, are not on the page yet. When no target or several fit, nothing is sent.

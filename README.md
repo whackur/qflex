@@ -8,13 +8,15 @@ QFlex runs browser actions within the calling agent's requested scope. Its curre
 
 ## Status
 
-QFlex 0.1.30 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
+QFlex 0.1.31 is available for evaluation. Website coverage, connected-agent acceptance, and support on specific operating systems have not been established.
 
 ## Download and install
 
 Download the runtime archives and checksum file from [GitHub Releases](https://github.com/whackur/qflex/releases). Releases provide a ZIP archive, a tar.gz archive, and SHA256SUMS. The archives contain compiled JavaScript, runtime assets, and the production dependencies. Installation requires Node.js 26.7.0; `node qflex-install.mjs --register claude` in the extracted directory installs QFlex into `~/.qflex`, connects the Chrome profile you choose, and registers it with Claude Code (`codex` also works), and a managed install then updates itself unless automatic updates are turned off.
 
-Follow the [installation guide](docs/installation.md) for setup steps.
+**The Chrome extension is required.** Load it in Chrome when the installer asks, so that QFlex can work in your own Chrome with the sites you are signed in to. Running without it is meant for automated QA only.
+
+Follow the [installation guide](docs/installation.md) for setup steps. To have Claude Code, Codex, or another agent install QFlex, use the request in [Install with an AI agent](docs/installation.md#install-with-an-ai-agent).
 
 ## Features
 
