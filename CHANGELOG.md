@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.35
+
+- QFlex now closes a workspace, the group of tabs your agent opened for one task, after 60 minutes without use, even while your AI app stays open. Before, tabs an agent forgot to close stayed until the app was closed.
+- It never closes a workspace that was handed to you or is still working. Tabs you used, tabs showing an explanation, and all tabs of a workspace where QFlex could not confirm the result of an input stay open.
+- Text typed into a page but not submitted is not noticed and is lost when its tab closes. If a page must wait longer, ask your agent to hand it over to you or to keep it open.
+- To change the time or turn this off, set `session.workspaces.idleClose` in the QFlex runtime configuration to `{"idleMinutes": 120}` (5 to 1,440) or `{"enabled": false}`.
+
 ## 0.1.34
 
 - If you cancel Chrome's debugging bar on a tab of yours that QFlex is using, QFlex now stays off that tab even after the extension reloads or updates. Closing the tab or restarting Chrome lifts the stop. To remember it, the extension stores the tab's number, never its address, on your computer.
