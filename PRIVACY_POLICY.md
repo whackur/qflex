@@ -1,6 +1,6 @@
 # Privacy Policy for QFlex
 
-Effective date: December 24, 2026
+Effective date: December 29, 2026
 
 QFlex is a Chrome extension and a companion app that run on your computer. They let an AI agent you choose work in browser tabs. This policy covers both.
 
@@ -8,7 +8,7 @@ QFlex is a Chrome extension and a companion app that run on your computer. They 
 
 - **Pages the agent works on.** Page addresses, titles, text, structure, screenshots, form fields, downloads, and the status of network requests in tabs QFlex operates, and in a tab of yours when you ask the agent to use it. This can include personal information shown on those pages.
 - **Private input.** Passwords, PINs, and other text you type into the QFlex window or popup.
-- **Extension data.** A random identifier for your Chrome profile, connection state, and a short list of QFlex tabs to clean up after a lost connection.
+- **Extension data.** A random identifier for your Chrome profile, connection state, a short list of QFlex tabs to clean up after a lost connection, and the numbers of tabs on which you stopped QFlex.
 
 QFlex does not read your full browsing history or the passwords saved in Chrome.
 
@@ -32,7 +32,7 @@ QFlex does not return the passwords and PINs you enter in its private input wind
 
 ## How long it is kept
 
-Action records and logs stay on your computer and are deleted after 30 days by default; recent or protected files can stay longer. QFlex also keeps, on your computer, the results of its own page decisions and what worked on each site, so later tasks can use it. These are deleted 90 days after they were recorded or last used. You can delete the QFlex data folder after stopping QFlex.
+Action records and logs stay on your computer and are deleted after 30 days by default; recent or protected files can stay longer. QFlex also keeps, on your computer, the results of its own page decisions and what worked on each site, so later tasks can use it. These are deleted 90 days after they were recorded or last used. You can delete the QFlex data folder after stopping QFlex. If you stop QFlex on one of your tabs, the Chrome extension keeps that tab's number, not its address, until the tab closes or Chrome restarts.
 
 What worked on a site includes the site's address, the kind of each step, and, for steps QFlex learned from your agent's actions, the names of the buttons and fields used, a short phrase that showed the task was finished, and the address of the page where the steps start when that address has no query or identifier. It does not include the text you or the agent entered or other page content. Names, phrases, and page addresses are stored encrypted; on Windows the key is tied to your Windows account, and on other systems it is in the same file, which only your account can read. QFlex skips names that contain entered text or look like personal information and pages that show a password or card field, but it cannot recognize all personal information, so a label that shows someone's name can be stored. By default this takes at most about 1 MB for each site and 20 MB for each browser profile, and what was used least recently goes first.
 
