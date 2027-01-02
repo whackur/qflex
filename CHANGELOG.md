@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.39
+
+- `extract` can read the text of a PDF open in a tab, page by page, without a model. QFlex now keeps its tab when Chrome's PDF viewer starts in it. To get the file, the page requests its own address once more with a `GET`. Scans without a text layer, password-protected files and PDFs that answered a submitted form are not read.
+- Agents can list and call the tools a page registers for them (WebMCP) through `page_tools`, which the `all` tool set reaches through `more`; the recommended `core` set does not include it. Calling one runs the page's own code in your signed-in session, and the page receives the input your agent gives it. It needs Chrome 159 or later and a site that offers such tools. Setting `pageScripts.enabled` to `false` turns these calls off.
+- When a click opens one new page, the result of `act` now includes what that page shows. A tab you open yourself while looking at a QFlex tab stays yours.
+- Payment PIN entry reads more styles of picture keypads on your computer, including round and shaded buttons. Many fonts are still refused, and no real payment keypad was tried. Do not retry an uncertain payment; verify the order first.
+- The extension popup opens the detailed settings from a gear button at the top right.
+- Update Broker and the extension together, and restart your AI client after updating. With an older extension, PDF tabs and page tools do not work, and the rest works as before.
+
 ## 0.1.38
 
 - The extension settings page now separates payment items from other stored secrets and supports English, Korean, Japanese and Simplified Chinese. The privacy policy explains language storage, local keypad capture and payment attempt records.

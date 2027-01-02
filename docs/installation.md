@@ -1,6 +1,6 @@
 # Install the QFlex runtime
 
-This guide covers the QFlex 0.1.38 runtime. Each archive holds compiled JavaScript, package manifests, the unpacked Chrome extension, and the production dependencies QFlex runs with; it does not include TypeScript source for QFlex, source maps, build scripts, tests, or fixture servers.
+This guide covers the QFlex 0.1.39 runtime. Each archive holds compiled JavaScript, package manifests, the unpacked Chrome extension, and the production dependencies QFlex runs with; it does not include TypeScript source for QFlex, source maps, build scripts, tests, or fixture servers.
 
 ## Requirements
 
@@ -32,13 +32,13 @@ Do not offer to continue without the extension. If the user cannot load it now, 
 
 ## Download and verify
 
-Download one archive and `SHA256SUMS` from the [v0.1.38 release](https://github.com/whackur/qflex/releases/tag/v0.1.38). The direct assets are [ZIP](https://github.com/whackur/qflex/releases/download/v0.1.38/qflex-0.1.38-runtime.zip), [tar.gz](https://github.com/whackur/qflex/releases/download/v0.1.38/qflex-0.1.38-runtime.tar.gz), and [SHA256SUMS](https://github.com/whackur/qflex/releases/download/v0.1.38/SHA256SUMS). Keep the files in the same directory while checking the checksum.
+Download one archive and `SHA256SUMS` from the [v0.1.39 release](https://github.com/whackur/qflex/releases/tag/v0.1.39). The direct assets are [ZIP](https://github.com/whackur/qflex/releases/download/v0.1.39/qflex-0.1.39-runtime.zip), [tar.gz](https://github.com/whackur/qflex/releases/download/v0.1.39/qflex-0.1.39-runtime.tar.gz), and [SHA256SUMS](https://github.com/whackur/qflex/releases/download/v0.1.39/SHA256SUMS). Keep the files in the same directory while checking the checksum.
 
 On Windows PowerShell, verify the ZIP by comparing its digest with the matching `SHA256SUMS` line:
 
 ```powershell
-$actual = (Get-FileHash .\qflex-0.1.38-runtime.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-$expectedLine = Get-Content .\SHA256SUMS | Where-Object { $_ -match '  qflex-0.1.38-runtime\.zip$' }
+$actual = (Get-FileHash .\qflex-0.1.39-runtime.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+$expectedLine = Get-Content .\SHA256SUMS | Where-Object { $_ -match '  qflex-0.1.39-runtime\.zip$' }
 $expected = ($expectedLine -split '\s+')[0]
 if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 ```
@@ -46,44 +46,44 @@ if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 On macOS, run:
 
 ```bash
-actual=$(shasum -a 256 ./qflex-0.1.38-runtime.tar.gz | awk '{print $1}')
-expected=$(awk '$2 == "qflex-0.1.38-runtime.tar.gz" { print $1 }' SHA256SUMS)
+actual=$(shasum -a 256 ./qflex-0.1.39-runtime.tar.gz | awk '{print $1}')
+expected=$(awk '$2 == "qflex-0.1.39-runtime.tar.gz" { print $1 }' SHA256SUMS)
 test "$actual" = "$expected"
 ```
 
 On Linux, run:
 
 ```bash
-actual=$(sha256sum ./qflex-0.1.38-runtime.tar.gz | awk '{print $1}')
-expected=$(awk '$2 == "qflex-0.1.38-runtime.tar.gz" { print $1 }' SHA256SUMS)
+actual=$(sha256sum ./qflex-0.1.39-runtime.tar.gz | awk '{print $1}')
+expected=$(awk '$2 == "qflex-0.1.39-runtime.tar.gz" { print $1 }' SHA256SUMS)
 test "$actual" = "$expected"
 ```
 
 ## Extract and install
 
-The archive contains a `qflex-0.1.38-runtime` directory with regular files and directories only. The directory links that Node.js needs to find dependencies are listed in `qflex-links.json`, and the installer creates them. Extract into a new, empty directory, then run the installer from that directory with Node.js. This one command installs the runtime, pairs the native host, selects the extension relay, and registers the MCP client; use `--register codex` for Codex or `--register claude,codex` for both.
+The archive contains a `qflex-0.1.39-runtime` directory with regular files and directories only. The directory links that Node.js needs to find dependencies are listed in `qflex-links.json`, and the installer creates them. Extract into a new, empty directory, then run the installer from that directory with Node.js. This one command installs the runtime, pairs the native host, selects the extension relay, and registers the MCP client; use `--register codex` for Codex or `--register claude,codex` for both.
 
 Windows PowerShell:
 
 ```powershell
-$extractBase = Join-Path $env:TEMP ('qflex-0.1.38-' + [Guid]::NewGuid().ToString('N'))
+$extractBase = Join-Path $env:TEMP ('qflex-0.1.39-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $extractBase | Out-Null
-Expand-Archive .\qflex-0.1.38-runtime.zip -DestinationPath $extractBase
-node (Join-Path $extractBase 'qflex-0.1.38-runtime\qflex-install.mjs') --register claude
+Expand-Archive .\qflex-0.1.39-runtime.zip -DestinationPath $extractBase
+node (Join-Path $extractBase 'qflex-0.1.39-runtime\qflex-install.mjs') --register claude
 ```
 
 macOS or Linux with bash or zsh:
 
 ```bash
-extract_base="$(mktemp -d "${TMPDIR:-/tmp}/qflex-0.1.38.XXXXXX")"
-tar -xzf ./qflex-0.1.38-runtime.tar.gz -C "$extract_base"
-node "$extract_base/qflex-0.1.38-runtime/qflex-install.mjs" --register claude
+extract_base="$(mktemp -d "${TMPDIR:-/tmp}/qflex-0.1.39.XXXXXX")"
+tar -xzf ./qflex-0.1.39-runtime.tar.gz -C "$extract_base"
+node "$extract_base/qflex-0.1.39-runtime/qflex-install.mjs" --register claude
 ```
 
 The installer works in this order:
 
 1. It lists every change it will make and asks before making any. Lines marked `[keep]` change nothing.
-2. It installs the runtime into `~/.qflex/app/0.1.38`, makes it active through the `~/.qflex/current` link, and puts the extension into `~/.qflex/extension-relay/extension`, which every later update keeps in step.
+2. It installs the runtime into `~/.qflex/app/0.1.39`, makes it active through the `~/.qflex/current` link, and puts the extension into `~/.qflex/extension-relay/extension`, which every later update keeps in step.
 3. It asks for the setup code of the Chrome profile QFlex should use. [Load the Chrome extension](#load-the-chrome-extension) in that profile, then paste the code from its popup into the installer. If you press Enter instead, the setup stays unfinished until you load the extension and run the installer again.
 4. It pairs and registers the native host, selects the extension relay in `~/.qflex/runtime.json` and `~/.qflex/config.yaml`, and registers the MCP client with the client's own `mcp add` command. The new entry sets `QFLEX_MCP_TOOLS=core`, which lists the tools for ordinary browsing and for explaining a page step by step; change it to `all` for every tool. Existing entries keep the tools they have.
 
